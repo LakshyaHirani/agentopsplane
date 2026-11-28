@@ -1,0 +1,14 @@
+services:
+  agentopsplane:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      AGENTOPSPLANE_API_KEYS_JSON: ${AGENTOPSPLANE_API_KEYS_JSON:?Set AGENTOPSPLANE_API_KEYS_JSON before starting}
+      AGENTOPSPLANE_DATABASE_PATH: /var/lib/agentopsplane/agentopsplane.db
+    volumes:
+      - agentopsplane-data:/var/lib/agentopsplane
+    restart: unless-stopped
+
+volumes:
+  agentopsplane-data:
